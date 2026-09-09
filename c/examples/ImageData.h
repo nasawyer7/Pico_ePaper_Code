@@ -49,6 +49,9 @@ extern const unsigned char gImage_2in13c_b[];
 extern const unsigned char gImage_2in13c_y[];
 extern const unsigned char gImage_2in13d[];
 
+
+extern const unsigned char gImage_2in15g[];
+
 extern const unsigned char gImage_2in66[];
 extern const unsigned char gImage_2in66br[];
 extern const unsigned char gImage_2in66bb[];
