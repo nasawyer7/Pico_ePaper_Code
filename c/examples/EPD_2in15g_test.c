@@ -28,7 +28,7 @@
 #
 ******************************************************************************/
 #include "EPD_Test.h"
-#include "../e-Paper/EPD_2in15g.h"
+#include "EPD_2in15g.h"
 
 int EPD_2in15g_test(void)
 {

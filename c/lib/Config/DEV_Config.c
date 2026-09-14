@@ -38,6 +38,7 @@ int EPD_RST_PIN;
 int EPD_DC_PIN;
 int EPD_CS_PIN;
 int EPD_BUSY_PIN;
+int EPD_PWR_PIN;
 int EPD_CLK_PIN;
 int EPD_MOSI_PIN;
 
@@ -96,15 +97,18 @@ void DEV_GPIO_Init(void)
 	EPD_BUSY_PIN    = 13;
 	
 	EPD_CS_PIN      = 9;
+	EPD_PWR_PIN     = 18;
 	EPD_CLK_PIN		= 10;
 	EPD_MOSI_PIN	= 11;
 
 	DEV_GPIO_Mode(EPD_RST_PIN, 1);
 	DEV_GPIO_Mode(EPD_DC_PIN, 1);
 	DEV_GPIO_Mode(EPD_CS_PIN, 1);
+	DEV_GPIO_Mode(EPD_PWR_PIN, 1);
 	DEV_GPIO_Mode(EPD_BUSY_PIN, 0);
 
 	DEV_Digital_Write(EPD_CS_PIN, 1);
+	DEV_Digital_Write(EPD_PWR_PIN, 1);
 }
 /******************************************************************************
 function:	Module Initialize, the library and initialize the pins, SPI protocol
@@ -119,8 +123,8 @@ UBYTE DEV_Module_Init(void)
 	DEV_GPIO_Init();
 	
     spi_init(SPI_PORT, 4000 * 1000);
-    gpio_set_function(EPD_CLK_PIN, GPIO_OUT);
-    gpio_set_function(EPD_MOSI_PIN, GPIO_OUT);
+    gpio_set_function(EPD_CLK_PIN, GPIO_FUNC_SPI);
+    gpio_set_function(EPD_MOSI_PIN, GPIO_FUNC_SPI);
 	
     printf("DEV_Module_Init OK \r\n");
 	return 0;
@@ -192,6 +196,16 @@ UBYTE DEV_SPI_ReadData(void)
 }
 
 
+void DEV_SPI_SendnData(UBYTE *Reg)
+{
+    UDOUBLE size;
+    size = sizeof(Reg);
+    for(UDOUBLE i=0 ; i<size ; i++)
+    {
+        DEV_SPI_SendData(Reg[i]);
+    }
+}
+
 /******************************************************************************
 function:	Module exits, closes SPI and BCM2835 library
 parameter:
@@ -199,5 +213,8 @@ Info:
 ******************************************************************************/
 void DEV_Module_Exit(void)
 {
-
+    DEV_Digital_Write(EPD_CS_PIN, 0);
+    DEV_Digital_Write(EPD_PWR_PIN, 0);
+    DEV_Digital_Write(EPD_DC_PIN, 0);
+    DEV_Digital_Write(EPD_RST_PIN, 0);
 }

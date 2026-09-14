@@ -12,8 +12,7 @@
 #ifndef __EPD_2IN15G_H_
 #define __EPD_2IN15G_H_
 
-#include "../Config/Debug.h"
-#include "../Config/DEV_Config.h"
+#include "DEV_Config.h"
 
 // Display resolution
 #define EPD_2IN15G_WIDTH       160

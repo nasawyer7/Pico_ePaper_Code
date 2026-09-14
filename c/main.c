@@ -21,6 +21,8 @@ int main(void)
     // EPD_2in13b_V4_test();
     // EPD_2in13d_test();
     
+    // EPD_2in15g_test();
+    
     // EPD_2in66_test();
     // EPD_2in66b_test();
     

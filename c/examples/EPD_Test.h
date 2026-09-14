@@ -50,7 +50,7 @@ int EPD_2in13b_V3_test(void);
 int EPD_2in13b_V4_test(void);
 int EPD_2in13d_test(void);
 
-int EPD_2in15b_test(void);
+int EPD_2in15g_test(void);
 
 int EPD_2in66_test(void);
 int EPD_2in66b_test(void);
