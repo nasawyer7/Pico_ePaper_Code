@@ -36,6 +36,7 @@
 #define __DEBUG_H
 
 #include <stdio.h>
+#define USE_DEBUG 0
 
 #if DEBUG
 	#define Debug(__info,...) printf("Debug: " __info,##__VA_ARGS__)

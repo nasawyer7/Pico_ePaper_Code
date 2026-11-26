@@ -133,13 +133,13 @@ static void EPD_3IN7_SendData(UBYTE Data)
 
 static void EPD_3IN7_ReadBusy_HIGH(void)
 {
-    Debug("e-Paper busy\r\n");
+    //Debug("e-Paper busy\r\n");
     UBYTE busy;
     do {
         busy = DEV_Digital_Read(EPD_BUSY_PIN);
     } while(busy);
     DEV_Delay_ms(200);
-    Debug("e-Paper busy release\r\n");
+    //Debug("e-Paper busy release\r\n");
 }
 
 /******************************************************************************
@@ -160,8 +160,10 @@ void EPD_3IN7_Load_LUT(UBYTE lut)
         EPD_3IN7_SendData(lut_1Gray_DU[i]);
     else if(lut == 3)
         EPD_3IN7_SendData(lut_1Gray_A2[i]);  
-    else
-        Debug("There is no such lut \r\n");
+    else{
+	int x = 0;
+         //Debug("There is no such lut \r\n");
+      }
   }
 }
 
