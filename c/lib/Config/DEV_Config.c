@@ -104,11 +104,11 @@ void DEV_GPIO_Init(void)
 	DEV_GPIO_Mode(EPD_RST_PIN, 1);
 	DEV_GPIO_Mode(EPD_DC_PIN, 1);
 	DEV_GPIO_Mode(EPD_CS_PIN, 1);
-	DEV_GPIO_Mode(EPD_PWR_PIN, 1);
+	//DEV_GPIO_Mode(EPD_PWR_PIN, 1);
 	DEV_GPIO_Mode(EPD_BUSY_PIN, 0);
 
 	DEV_Digital_Write(EPD_CS_PIN, 1);
-	DEV_Digital_Write(EPD_PWR_PIN, 1);
+	//DEV_Digital_Write(EPD_PWR_PIN, 1);
 }
 /******************************************************************************
 function:	Module Initialize, the library and initialize the pins, SPI protocol
@@ -214,7 +214,7 @@ Info:
 void DEV_Module_Exit(void)
 {
     DEV_Digital_Write(EPD_CS_PIN, 0);
-    DEV_Digital_Write(EPD_PWR_PIN, 0);
+    // DEV_Digital_Write(EPD_PWR_PIN, 0);
     DEV_Digital_Write(EPD_DC_PIN, 0);
     DEV_Digital_Write(EPD_RST_PIN, 0);
 }
